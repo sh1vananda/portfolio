@@ -9,7 +9,7 @@ import { Menu, X, Github, Linkedin, Mail, ArrowRight } from "lucide-react";
 import FluidBackground from "./components/FluidBackground";
 import RevealText from "./components/GlitchText";
 import ProjectCard from "./components/ArtistCard";
-import { resumeData } from "./resumeData";
+import { resumeData } from "./resumeDataVariant";
 
 const App: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -114,7 +114,7 @@ const App: React.FC = () => {
               transition={{ duration: 0.8 }}
               className="font-mono text-[#666] mb-6 block text-xs md:text-sm tracking-widest"
             >
-              // {resumeData.title}
+              {resumeData.title}
             </motion.p>
 
             <RevealText
@@ -143,10 +143,17 @@ const App: React.FC = () => {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 border border-neutral-800 hover:bg-white hover:text-black transition-colors duration-200"
+                  className="group relative p-3 border border-neutral-800 hover:bg-white hover:text-black transition-colors duration-200"
                   aria-label={link.label}
                 >
                   <link.icon className="w-5 h-5" />
+                  {link.label === "LinkedIn" && (
+                    <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-3 w-48 -translate-x-1/2 translate-y-1 border border-neutral-800 bg-[#0a0a0a] px-3 py-2 text-left text-[10px] leading-relaxed text-neutral-400 opacity-0 shadow-xl transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                      LinkedIn turns a simple hello into a professional performance.
+                      <br />
+                      Email me instead?
+                    </span>
+                  )}
                 </a>
               ))}
             </motion.div>
@@ -158,7 +165,7 @@ const App: React.FC = () => {
         {/* EXPERIENCE */}
         <section id="experience" className="mb-24 md:mb-32">
           <h2 className="text-xs font-mono text-neutral-600 mb-12 uppercase tracking-widest">
-            // Experience
+            Experience
           </h2>
 
           <div className="space-y-12 md:space-y-16 border-l border-neutral-900 ml-1 pl-6 md:ml-0 md:pl-0 md:border-none">
@@ -197,7 +204,7 @@ const App: React.FC = () => {
         {/* SKILLS */}
         <section id="skills" className="mb-24 md:mb-32">
           <h2 className="text-xs font-mono text-neutral-600 mb-12 uppercase tracking-widest">
-            // Skills
+            Skills
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
@@ -225,7 +232,7 @@ const App: React.FC = () => {
         <section id="projects" className="mb-24 md:mb-32">
           <div className="flex justify-between items-end mb-8">
             <h2 className="text-xs font-mono text-neutral-600 uppercase tracking-widest">
-              // Selected Projects
+              Selected Projects
             </h2>
             <span className="text-neutral-700 text-[10px] font-mono tracking-widest">
               {resumeData.projects.length} PROJECTS
@@ -237,6 +244,38 @@ const App: React.FC = () => {
             {resumeData.projects.map((project, i) => (
               <ProjectCard key={i} project={project} index={i} />
             ))}
+          </div>
+        </section>
+
+        {/* LIVE SITE EMBED */}
+        <section id="godrotted" className="mb-24 md:mb-32">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-8">
+            <div>
+              <h2 className="text-xs font-mono text-neutral-600 uppercase tracking-widest mb-4">
+                A Little Side Quest
+              </h2>
+              <p className="text-neutral-400 text-sm md:text-base font-light max-w-xl leading-relaxed">
+                I built and tend Godrotted, a curated archive of horror cinema. A place for films that linger in the dark, and the strange little doors they open. Have a look around.
+              </p>
+            </div>
+            <a
+              href="https://godrotted.site/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-mono text-neutral-500 hover:text-white transition-colors"
+            >
+              Open Full Site ↗
+            </a>
+          </div>
+
+          <div className="border border-neutral-900 bg-[#0a0a0a] overflow-hidden">
+            <iframe
+              src="https://godrotted.site/"
+              title="Godrotted film review site"
+              className="block w-full aspect-[4/5] sm:aspect-[16/10] lg:aspect-video border-0"
+              loading="lazy"
+              allow="fullscreen"
+            />
           </div>
         </section>
 

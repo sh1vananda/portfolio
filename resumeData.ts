@@ -151,7 +151,7 @@ export const resumeData: ResumeData = {
       link: "https://github.com/sh1vananda/project-leach",
     },
     {
-      name: "LiteERP",
+      name: "Lite-ERP",
       technologies: ["Python", "FastAPI", "React", "PostgreSQL"],
       description:
         "Modular ERP engine built with a zero-abstraction backend. Features low-overhead routing, strict transactional boundaries, and real-time state synchronization.",

@@ -15,7 +15,10 @@ interface ProjectCardProps {
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
   return (
-    <motion.div
+    <motion.a
+      href={project.link}
+      target="_blank"
+      rel="noopener noreferrer"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
@@ -27,7 +30,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           {project.name}
         </h3>
         <ArrowUpRight
-          onClick={() => window.open(project.link, "_blank")}
           className="w-3 h-3 text-neutral-600 group-hover:text-white transition-colors opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 hover:text-stone-500 duration-300"
         />
       </div>
@@ -46,7 +48,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           </span>
         ))}
       </div>
-    </motion.div>
+    </motion.a>
   );
 };
 
