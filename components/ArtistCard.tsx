@@ -12,21 +12,14 @@ interface ProjectCardProps {
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
-  return (
-    <a
-      href={project.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group relative bg-[#0a0a0a] p-5 hover:bg-neutral-900/30 transition-all duration-300 flex flex-col h-full"
-    >
+  const cardClass = "group bg-[#0a0a0a] p-5 flex flex-col h-full";
+  const content = (
+    <>
       <div className="flex justify-between items-start mb-3">
         <h3 className="text-sm font-mono font-bold text-neutral-200 uppercase tracking-wider group-hover:text-white transition-colors">
           {project.name}
         </h3>
-        <ArrowUpRight
-          aria-hidden="true"
-          className="w-3 h-3 text-neutral-400 group-hover:text-white transition-colors opacity-0 motion-safe:-translate-y-1 motion-safe:translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 hover:text-stone-500 duration-300"
-        />
+        {project.link && <ArrowUpRight aria-hidden="true" className="w-3 h-3 text-neutral-400" />}
       </div>
 
       <p className="text-neutral-400 text-xs leading-relaxed mb-6 line-clamp-3 group-hover:text-neutral-300 transition-colors">
@@ -43,6 +36,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           </span>
         ))}
       </div>
+    </>
+  );
+
+  if (!project.link) {
+    return <article className={cardClass}>{content}</article>;
+  }
+
+  return (
+    <a href={project.link} target="_blank" rel="noopener noreferrer" className={`${cardClass} hover:bg-neutral-900/30 transition-colors`}>
+      {content}
     </a>
   );
 };

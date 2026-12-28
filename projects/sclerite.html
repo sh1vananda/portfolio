@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sclerite: Edge Image Watermarking in Rust | Shivananda Reddy Kankanala</title>
+    <meta name="description" content="How Sclerite pairs a React layout preview with a Rust WebAssembly engine on Cloudflare Workers to composite image watermarks at full resolution." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sclerite: Edge Image Watermarking in Rust" />
+    <meta property="og:description" content="A technical walkthrough of browser previews and full-resolution compositing in Rust at the edge." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/logo.ico" sizes="48x48 96x96 256x256" />
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body>
+    <main class="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+      <nav aria-label="Breadcrumb" class="mb-10 text-sm text-neutral-300">
+        <a href="/" class="underline underline-offset-4">Shivananda Reddy Kankanala</a>
+        <span aria-hidden="true"> / </span><span aria-current="page">Sclerite</span>
+      </nav>
+      <article class="space-y-10 text-base leading-relaxed text-neutral-300">
+        <header>
+          <h1 class="mb-5 text-4xl font-semibold tracking-tight text-white sm:text-6xl">Sclerite: Edge Image Watermarking in Rust</h1>
+          <p class="text-lg">Sclerite composites a watermark onto an image. A React interface lets users preview the layout, and a Rust engine compiled to WebAssembly produces the final image on Cloudflare Workers.</p>
+        </header>
+        <section aria-labelledby="sclerite-preview">
+          <h2 id="sclerite-preview" class="mb-3 text-2xl font-semibold text-white">Preview in the browser</h2>
+          <p>The interface uses CSS to show placement changes as the user adjusts the watermark. Users can choose a centered mark, a repeated tile, a diagonal pattern, or corner placement. Because layout changes run in the browser, the interface does not have to send the full image to the Worker on every adjustment.</p>
+        </section>
+        <section aria-labelledby="sclerite-render">
+          <h2 id="sclerite-render" class="mb-3 text-2xl font-semibold text-white">Render at full resolution</h2>
+          <p>The Rust engine composites the watermark into the image’s pixel buffer. It uses the <code>image</code> crate for image processing and <code>workers-rs</code> to receive requests on Cloudflare Workers. CSS handles the interactive preview, and the Worker produces the exported file.</p>
+        </section>
+        <section aria-labelledby="sclerite-api">
+          <h2 id="sclerite-api" class="mb-3 text-2xl font-semibold text-white">The API boundary</h2>
+          <p>The <code>POST /watermark</code> endpoint accepts the base image and PNG watermark as multipart form data. The same request carries the placement pattern and an opacity value from zero to one, so the Worker has the settings it needs to render the result.</p>
+        </section>
+        <footer class="border-t border-neutral-800 pt-6">
+          <a href="https://github.com/sh1vananda/sclerite" class="underline underline-offset-4">Sclerite source code and API documentation</a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

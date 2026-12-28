@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useRef, useState } from "react";
+import React from "react";
 import { Menu, X, Github, Linkedin, Mail, ArrowRight } from "lucide-react";
 import FluidBackground from "./components/FluidBackground";
 import ProjectCard from "./components/ArtistCard";
@@ -17,16 +17,6 @@ const sections = [
 ];
 
 const App: React.FC = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const mobileMenuToggle = useRef<HTMLButtonElement>(null);
-
-  const handleMenuKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === "Escape" && mobileMenuOpen) {
-      setMobileMenuOpen(false);
-      mobileMenuToggle.current?.focus();
-    }
-  };
-
   const socialLinks = [
     { icon: Github, url: resumeData.contact.github, label: "GitHub" },
     { icon: Linkedin, url: resumeData.contact.linkedin, label: "LinkedIn" },
@@ -34,14 +24,11 @@ const App: React.FC = () => {
   ];
 
   return (
-    <div
-      onKeyDown={handleMenuKeyDown}
-      className="relative min-h-screen text-neutral-200 selection:bg-white selection:text-black overflow-x-hidden"
-    >
+    <div className="relative min-h-screen text-neutral-200 selection:bg-white selection:text-black overflow-x-hidden">
       <FluidBackground />
 
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-6 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-neutral-900">
+      <nav className="fixed top-0 left-0 right-0 z-50 flex min-h-20 items-center justify-between px-6 md:min-h-0 md:px-12 py-6 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-neutral-900">
         <div className="text-sm font-bold tracking-wider uppercase text-white">
           sh1vananda
         </div>
@@ -58,25 +45,15 @@ const App: React.FC = () => {
             </a>
           ))}
         </div>
-
-        {/* Mobile Menu Toggle */}
-        <button
-          ref={mobileMenuToggle}
-          type="button"
-          className="md:hidden text-white p-1"
-          onClick={() => setMobileMenuOpen((open) => !open)}
-          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileMenuOpen}
-          aria-controls={mobileMenuOpen ? "mobile-menu" : undefined}
-        >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
       </nav>
 
-      {/* Mobile Menu Overlay */}
-      {mobileMenuOpen && (
+      <details id="mobile-menu" className="group md:hidden">
+        <summary className="mobile-menu-toggle fixed right-5 top-6 z-[60] cursor-pointer list-none p-1 text-white">
+          <span className="sr-only">Menu</span>
+          <Menu size={24} aria-hidden="true" className="group-open:hidden" />
+          <X size={24} aria-hidden="true" className="hidden group-open:block" />
+        </summary>
         <nav
-          id="mobile-menu"
           aria-label="Mobile navigation"
           className="mobile-menu-enter fixed inset-0 z-40 overflow-y-auto bg-[#0a0a0a] pt-24 px-6 flex flex-col gap-8 md:hidden"
         >
@@ -84,7 +61,6 @@ const App: React.FC = () => {
             <a
               key={id}
               href={`#${id}`}
-              onClick={() => setMobileMenuOpen(false)}
               className="text-4xl font-light text-white text-left border-b border-neutral-900 pb-4"
             >
               {label}
@@ -106,7 +82,7 @@ const App: React.FC = () => {
             ))}
           </div>
         </nav>
-      )}
+      </details>
 
       <main className="px-6 md:px-12 pt-24 md:pt-22 max-w-7xl mx-auto">
         {/* HERO */}
@@ -115,7 +91,7 @@ const App: React.FC = () => {
           tabIndex={-1}
           className="min-h-[60vh] md:min-h-[70vh] flex flex-col justify-center mb-16 md:mb-24"
         >
-          <div className="hero-enter max-w-4xl">
+          <div className="max-w-4xl">
             <p className="font-mono text-neutral-400 mb-6 block text-xs md:text-sm tracking-widest">
               {resumeData.title}
             </p>
@@ -148,6 +124,15 @@ const App: React.FC = () => {
                   )}
                 </a>
               ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-neutral-300">
+              <a className="underline underline-offset-4 hover:text-white" href="/projects/nebula">
+                Nebula — procedural path tracing in Zig
+              </a>
+              <a className="underline underline-offset-4 hover:text-white" href="/projects/sclerite">
+                Sclerite — edge image watermarking in Rust
+              </a>
             </div>
           </div>
         </section>

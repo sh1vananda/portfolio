@@ -1,4 +1,15 @@
 @import "tailwindcss";
+@import "@fontsource/space-grotesk/latin-300.css";
+@import "@fontsource/space-grotesk/latin-400.css";
+@import "@fontsource/space-grotesk/latin-500.css";
+@import "@fontsource/space-grotesk/latin-600.css";
+@import "@fontsource/space-grotesk/latin-700.css";
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  background-color: #0a0a0a;
+  color: #e5e5e5;
+}
 
 html {
   scroll-padding-top: 5rem;
@@ -7,10 +18,6 @@ html {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
-  }
-
-  .hero-enter {
-    animation: enter 450ms ease-out;
   }
 
   .mobile-menu-enter {
@@ -25,7 +32,11 @@ html {
   }
 }
 
-:where(a, button):focus-visible {
+:where(a, button, summary):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
+}
+
+.mobile-menu-toggle::-webkit-details-marker {
+  display: none;
 }

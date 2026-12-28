@@ -106,7 +106,6 @@ export const resumeData: ResumeData = {
       ],
       description:
         "An edge-based task planner that generates tasks with AI and synchronizes them with Google Tasks using KV state and idempotent operations.",
-      link: "https://github.com/sh1vananda/ai-task-planner",
     },
     {
       name: "Cargo Space",
@@ -134,7 +133,6 @@ export const resumeData: ResumeData = {
       technologies: ["Rust", "WGPU", "Custom ECS"],
       description:
         "A custom 2D game engine in Rust with proprietary rendering pipelines, an Entity Component System, spatial indexing, and native physics integration.",
-      link: "https://github.com/sh1vananda/gur-engine",
     },
     {
       name: "Goo",
@@ -148,21 +146,18 @@ export const resumeData: ResumeData = {
       technologies: ["Next.js", "TypeScript", "Web Workers"],
       description:
         "A stateless CMS that stores compressed document payloads in URL routes and uses edge computing for distributed content persistence.",
-      link: "https://github.com/sh1vananda/project-leach",
     },
     {
       name: "Lite-ERP",
       technologies: ["Python", "FastAPI", "React", "PostgreSQL"],
       description:
         "A modular ERP engine with FastAPI, React, and PostgreSQL, using low-overhead routing, strict transaction boundaries, and real-time state synchronization.",
-      link: "https://github.com/sh1vananda/lite-erp",
     },
     {
       name: "sustAIn",
       technologies: ["Python", "PyTorch", "GNN", "VAE", "NSGA-III"],
       description:
         "A deep learning framework that combines Graph Neural Networks, VAEs, and NSGA-III to optimize sustainable material compositions for cost and performance.",
-      link: "https://github.com/sh1vananda/sustain",
     },
     {
       name: "Rust Microkernel",
@@ -204,7 +199,6 @@ export const resumeData: ResumeData = {
       technologies: ["SvelteKit", "TypeScript", "Supabase", "PostgreSQL"],
       description:
         "A self-hosted headless CMS built on PostgreSQL with role-based authentication, Row Level Security, and a modular REST API.",
-      link: "https://github.com/sh1vananda/hcms",
     },
     {
       name: "Voice Diary",
@@ -260,7 +254,6 @@ export const resumeData: ResumeData = {
       technologies: ["Python", "TensorFlow", "Scikit-Learn"],
       description:
         "A clinical classification pipeline for PCOS prediction using SMOTE balancing, TensorFlow, and Scikit-Learn.",
-      link: "https://github.com/sh1vananda/pcos-predict",
     },
   ],
 };

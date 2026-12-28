@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nebula: Procedural Path Tracing in Zig | Shivananda Reddy Kankanala</title>
+    <meta name="description" content="How Nebula generates reproducible Windows wallpapers with a Zig path tracer, a CPU fallback for optional CUDA acceleration, and a built-in PNG writer." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nebula: Procedural Path Tracing in Zig" />
+    <meta property="og:description" content="A technical walkthrough of seeded scenes, optional CUDA rendering, and Windows wallpaper output." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/logo.ico" sizes="48x48 96x96 256x256" />
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body>
+    <main class="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+      <nav aria-label="Breadcrumb" class="mb-10 text-sm text-neutral-300">
+        <a href="/" class="underline underline-offset-4">Shivananda Reddy Kankanala</a>
+        <span aria-hidden="true"> / </span><span aria-current="page">Nebula</span>
+      </nav>
+      <article class="space-y-10 text-base leading-relaxed text-neutral-300">
+        <header>
+          <h1 class="mb-5 text-4xl font-semibold tracking-tight text-white sm:text-6xl">Nebula: Procedural Path Tracing in Zig</h1>
+          <p class="text-lg">Nebula generates desktop wallpapers on Windows. It creates a scene from a seed, renders it with a path tracer, writes a PNG, and can apply the result as the desktop background.</p>
+        </header>
+        <section aria-labelledby="nebula-scenes">
+          <h2 id="nebula-scenes" class="mb-3 text-2xl font-semibold text-white">Reproducible scenes</h2>
+          <p>The default seed comes from the date, so rerunning the same configuration on the same day reproduces the wallpaper. An explicit seed lets you return to an earlier scene. Mood presets guide the generator toward different scene layouts and palettes. A bounding volume hierarchy narrows the set of objects the tracer must test for each ray.</p>
+        </section>
+        <section aria-labelledby="nebula-rendering">
+          <h2 id="nebula-rendering" class="mb-3 text-2xl font-semibold text-white">CPU and GPU rendering</h2>
+          <p>The Zig executable can render on a CPU thread pool. It can also load a separately built CUDA DLL. If that DLL cannot be loaded, the same command can still render on the CPU. Resolution and samples per pixel are exposed separately, so a small, low-sample run can preview a composition before a higher-quality render.</p>
+        </section>
+        <section aria-labelledby="nebula-output">
+          <h2 id="nebula-output" class="mb-3 text-2xl font-semibold text-white">From the render to the desktop</h2>
+          <p>Post-processing applies tone mapping and additional visual effects before a built-in PNG writer saves the image. Nebula uses the Win32 desktop API to set the wallpaper. The <code>--no-set</code> flag leaves the desktop alone and keeps the PNG as the output.</p>
+        </section>
+        <footer class="border-t border-neutral-800 pt-6">
+          <a href="https://github.com/sh1vananda/nebula" class="underline underline-offset-4">Nebula source code and build instructions</a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
