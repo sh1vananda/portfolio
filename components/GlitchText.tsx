@@ -9,21 +9,22 @@ import { motion } from 'framer-motion';
 interface RevealTextProps {
   text: string;
   className?: string;
-  delay?: number;
+  reduceMotion: boolean;
 }
 
-const RevealText: React.FC<RevealTextProps> = ({ text, className = '', delay = 0 }) => {
+const RevealText: React.FC<RevealTextProps> = ({ text, className = '', reduceMotion }) => {
   return (
-    <div className={`overflow-hidden ${className}`}>
-      <motion.div
-        initial={{ y: '100%' }}
+    <h1 className={`overflow-hidden ${className}`}>
+      <motion.span
+        className="block"
+        initial={reduceMotion ? false : { y: '100%' }}
         whileInView={{ y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.8, delay, ease: [0.33, 1, 0.68, 1] }}
+        transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1] }}
       >
         {text}
-      </motion.div>
-    </div>
+      </motion.span>
+    </h1>
   );
 };
 
