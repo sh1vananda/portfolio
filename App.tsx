@@ -125,15 +125,6 @@ const App: React.FC = () => {
                 </a>
               ))}
             </div>
-
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-neutral-300">
-              <a className="underline underline-offset-4 hover:text-white" href="/projects/nebula">
-                Nebula — procedural path tracing in Zig
-              </a>
-              <a className="underline underline-offset-4 hover:text-white" href="/projects/sclerite">
-                Sclerite — edge image watermarking in Rust
-              </a>
-            </div>
           </div>
         </section>
 

@@ -10,14 +10,8 @@ export default defineConfig({
     host: "0.0.0.0",
   },
   plugins: [react(), tailwindcss()],
-  build: {
-    rollupOptions: {
-      input: {
-        home: path.resolve(__dirname, "index.html"),
-        nebula: path.resolve(__dirname, "projects/nebula.html"),
-        sclerite: path.resolve(__dirname, "projects/sclerite.html"),
-      },
-    },
+  optimizeDeps: {
+    entries: ["index.dev.tsx"],
   },
   resolve: {
     alias: {

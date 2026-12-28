@@ -7,14 +7,7 @@
 
 // Production HTML is already rendered. React is only needed to mount the page in Vite dev.
 if (import.meta.env.DEV) {
-  const [{ createElement }, { createRoot }, { default: App }] = await Promise.all([
-    import("react"),
-    import("react-dom/client"),
-    import("./App"),
-  ]);
-  const root = document.getElementById("root");
-  if (!root) throw new Error("Could not find the portfolio root element.");
-  createRoot(root).render(createElement(App));
+  await import("./index.dev");
 }
 
 document.addEventListener("click", (event) => {

@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
@@ -11,6 +11,7 @@ const projectRoot = new URL("../", import.meta.url);
 const output = new URL("dist/", projectRoot);
 
 function addMetadata(template, url, structuredData) {
+  const json = JSON.stringify(structuredData).replaceAll("<", "\\u003c");
   const metadata = [
     `<link rel="canonical" href="${url}" />`,
     `<meta property="og:url" content="${url}" />`,
@@ -20,11 +21,8 @@ function addMetadata(template, url, structuredData) {
     `<meta property="og:image:alt" content="${socialImageAlt}" />`,
     `<meta name="twitter:image" content="${socialImage}" />`,
     `<meta name="twitter:image:alt" content="${socialImageAlt}" />`,
+    `<script type="application/ld+json">${json}</script>`,
   ];
-  if (structuredData) {
-    const json = JSON.stringify(structuredData).replaceAll("<", "\\u003c");
-    metadata.push(`<script type="application/ld+json">${json}</script>`);
-  }
   if (!template.includes("</head>")) {
     throw new Error(`Missing HTML head in ${url}.`);
   }
@@ -79,23 +77,12 @@ try {
   })
     .replace(root, () => `<div id="root">${renderToString(createElement(App))}</div>`);
 
-  const projects = new URL("projects/", output);
-  const projectPages = (await readdir(projects)).filter((file) => /^[a-z0-9-]+\.html$/.test(file)).sort();
-  const projectUrls = await Promise.all(projectPages.map(async (file) => {
-    const url = new URL(`projects/${file.slice(0, -5)}`, siteUrl).href;
-    const projectFile = new URL(file, projects);
-    const projectHtml = await readFile(projectFile, "utf8");
-    await writeFile(projectFile, addMetadata(projectHtml, url));
-    return url;
-  }));
-  const sitemapEntries = [siteUrl, ...projectUrls].map((url) => `  <url><loc>${url}</loc></url>`).join("\n");
-
   await Promise.all([
     writeFile(indexFile, page),
     writeFile(new URL("robots.txt", output), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`),
     writeFile(new URL("sitemap.xml", output), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapEntries}
+  <url><loc>${siteUrl}</loc></url>
 </urlset>
 `),
   ]);
