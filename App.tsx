@@ -4,10 +4,8 @@
  */
 
 import React, { useRef, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, Github, Linkedin, Mail, ArrowRight } from "lucide-react";
 import FluidBackground from "./components/FluidBackground";
-import RevealText from "./components/GlitchText";
 import ProjectCard from "./components/ArtistCard";
 import { resumeData } from "./resumeDataVariant";
 
@@ -21,7 +19,6 @@ const sections = [
 const App: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuToggle = useRef<HTMLButtonElement>(null);
-  const reduceMotion = useReducedMotion() === true;
 
   const handleMenuKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === "Escape" && mobileMenuOpen) {
@@ -77,45 +74,39 @@ const App: React.FC = () => {
       </nav>
 
       {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.nav
-            id="mobile-menu"
-            aria-label="Mobile navigation"
-            initial={reduceMotion ? false : { opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? undefined : { opacity: 0, y: -20 }}
-            transition={{ duration: reduceMotion ? 0 : 0.2 }}
-            className="fixed inset-0 z-40 overflow-y-auto bg-[#0a0a0a] pt-24 px-6 flex flex-col gap-8 md:hidden"
-          >
-            {sections.map(({ id, label }) => (
+      {mobileMenuOpen && (
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile navigation"
+          className="mobile-menu-enter fixed inset-0 z-40 overflow-y-auto bg-[#0a0a0a] pt-24 px-6 flex flex-col gap-8 md:hidden"
+        >
+          {sections.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-4xl font-light text-white text-left border-b border-neutral-900 pb-4"
+            >
+              {label}
+            </a>
+          ))}
+
+          <div className="mt-auto mb-12 flex gap-6">
+            {socialLinks.map((link, i) => (
               <a
-                key={id}
-                href={`#${id}`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-4xl font-light text-white text-left border-b border-neutral-900 pb-4"
+                key={i}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.label}
+                className="p-4 border border-neutral-800 hover:bg-neutral-900 transition-colors"
               >
-                {label}
+                <link.icon className="w-6 h-6" aria-hidden="true" />
               </a>
             ))}
-
-            <div className="mt-auto mb-12 flex gap-6">
-              {socialLinks.map((link, i) => (
-                <a
-                  key={i}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={link.label}
-                  className="p-4 border border-neutral-800 hover:bg-neutral-900 transition-colors"
-                >
-                  <link.icon className="w-6 h-6" aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+          </div>
+        </nav>
+      )}
 
       <main className="px-6 md:px-12 pt-24 md:pt-22 max-w-7xl mx-auto">
         {/* HERO */}
@@ -124,37 +115,20 @@ const App: React.FC = () => {
           tabIndex={-1}
           className="min-h-[60vh] md:min-h-[70vh] flex flex-col justify-center mb-16 md:mb-24"
         >
-          <div className="max-w-4xl">
-            <motion.p
-              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="font-mono text-neutral-400 mb-6 block text-xs md:text-sm tracking-widest"
-            >
+          <div className="hero-enter max-w-4xl">
+            <p className="font-mono text-neutral-400 mb-6 block text-xs md:text-sm tracking-widest">
               {resumeData.title}
-            </motion.p>
+            </p>
 
-            <RevealText
-              text={resumeData.name}
-              reduceMotion={reduceMotion}
-              className="text-4xl sm:text-5xl md:text-8xl font-semibold leading-none tracking-tighter text-white mb-8"
-            />
+            <h1 className="text-4xl sm:text-5xl md:text-8xl font-semibold leading-none tracking-tighter text-white mb-8">
+              {resumeData.name}
+            </h1>
 
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 1 }}
-              className="text-base md:text-xl text-neutral-400 max-w-2xl leading-relaxed font-light"
-            >
+            <p className="text-base md:text-xl text-neutral-400 max-w-2xl leading-relaxed font-light">
               {resumeData.summary}
-            </motion.div>
+            </p>
 
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="flex gap-4 mt-12"
-            >
+            <div className="flex gap-4 mt-12">
               {socialLinks.map((link, i) => (
                 <a
                   key={i}
@@ -174,7 +148,7 @@ const App: React.FC = () => {
                   )}
                 </a>
               ))}
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -188,12 +162,8 @@ const App: React.FC = () => {
 
           <div className="space-y-12 md:space-y-16 border-l border-neutral-900 ml-1 pl-6 md:ml-0 md:pl-0 md:border-none">
             {resumeData.experience.map((exp, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
                 className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-12 group"
               >
                 <div className="md:col-span-3 pt-1 md:pt-2">
@@ -214,7 +184,7 @@ const App: React.FC = () => {
                     {exp.description}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
@@ -260,7 +230,7 @@ const App: React.FC = () => {
           {/* Bordered Grid Layout */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-neutral-900 border border-neutral-900">
             {resumeData.projects.map((project, i) => (
-              <ProjectCard key={i} project={project} index={i} reduceMotion={reduceMotion} />
+              <ProjectCard key={i} project={project} />
             ))}
           </div>
         </section>
@@ -300,7 +270,7 @@ const App: React.FC = () => {
         {/* FOOTER */}
         <footer className="pb-12 pt-12 border-t border-neutral-900 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="text-neutral-400 text-xs font-mono">
-            © {new Date().getFullYear()} {resumeData.name}
+            © {resumeData.name}
           </div>
           <div className="flex gap-6">
             <a

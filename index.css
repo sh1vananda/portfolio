@@ -8,6 +8,21 @@ html {
   html {
     scroll-behavior: smooth;
   }
+
+  .hero-enter {
+    animation: enter 450ms ease-out;
+  }
+
+  .mobile-menu-enter {
+    animation: enter 200ms ease-out;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0.85;
+    transform: translateY(6px);
+  }
 }
 
 :where(a, button):focus-visible {

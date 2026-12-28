@@ -4,26 +4,19 @@
  */
 
 import React from "react";
-import { motion } from "framer-motion";
 import { Project } from "../types";
 import { ArrowUpRight } from "lucide-react";
 
 interface ProjectCardProps {
   project: Project;
-  index: number;
-  reduceMotion: boolean;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, reduceMotion }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   return (
-    <motion.a
+    <a
       href={project.link}
       target="_blank"
       rel="noopener noreferrer"
-      initial={reduceMotion ? false : { opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
       className="group relative bg-[#0a0a0a] p-5 hover:bg-neutral-900/30 transition-all duration-300 flex flex-col h-full"
     >
       <div className="flex justify-between items-start mb-3">
@@ -50,7 +43,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, reduceMotion 
           </span>
         ))}
       </div>
-    </motion.a>
+    </a>
   );
 };
 
